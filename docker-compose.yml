@@ -1,0 +1,15 @@
+services:
+  vibe:
+    build: .
+    image: docker-vibe-cli:latest
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    env_file:
+      - .env
+    volumes:
+      - ./workspace:/workspace
+      - vibe-data:/home/vibe/.vibe
+
+volumes:
+  vibe-data:
