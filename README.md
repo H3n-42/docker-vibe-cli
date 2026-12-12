@@ -25,6 +25,8 @@ Put the project you want to work on into `./workspace/`, then start an interacti
 docker compose run --rm vibe
 ```
 
+On first launch, if neither `MISTRAL_API_KEY` nor `~/.vibe/.env` exists, the entrypoint runs `vibe --setup` (interactive sign-in / API key prompt) before starting the session. Credentials are stored in the persisted `vibe-data` volume, so setup only runs once. You can also trigger it manually anytime with `docker compose run --rm vibe --setup`.
+
 Ad-hoc one-shot prompts also work:
 
 ```bash

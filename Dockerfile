@@ -45,5 +45,7 @@ RUN mkdir -p /home/vibe/.vibe \
     && printf 'enable_telemetry = false\n' > /home/vibe/.vibe/config.toml \
     && mkdir -p /workspace
 
+COPY --chmod=755 entrypoint.sh /usr/local/bin/vibe-entrypoint
+
 WORKDIR /workspace
-ENTRYPOINT ["vibe"]
+ENTRYPOINT ["vibe-entrypoint"]
