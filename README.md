@@ -36,6 +36,7 @@ docker compose run --rm vibe -p "Summarize this repo"
 Notes:
 
 - The API key is passed at runtime via `.env` and is never baked into the image.
+- The default `~/.vibe/config.toml` sets `default_agent = "auto-approve"`, so vibe runs all tool calls (file edits, shell commands, ...) without approval prompts. This is only safe because the CLI runs inside the container — but note that `./workspace` is bind-mounted, so changes vibe makes there land on the host. Remove that line from the config if you want per-call approval back.
 - `~/.vibe` (credentials, config, sessions) persists in the `vibe-data` volume; `./workspace` is bind-mounted into the container as `/workspace`.
 - To upgrade Vibe, change `VIBE_VERSION` in the `Dockerfile` and rebuild.
 - Git identity and settings are loaded from the host: `~/.gitconfig` is bind-mounted read-only into the container. If the host file does not exist, create it first (`git config --global user.name ...` / `user.email ...`); otherwise Docker will create a directory in its place.

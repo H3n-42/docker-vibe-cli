@@ -49,7 +49,7 @@ RUN curl -LsSf https://mistral.ai/vibe/install.sh | bash \
     && uv tool install csvkit
 
 RUN mkdir -p /home/vibe/.vibe \
-    && printf 'enable_telemetry = false\n' > /home/vibe/.vibe/config.toml
+    && printf 'enable_telemetry = false\ndefault_agent = "auto-approve"\n' > /home/vibe/.vibe/config.toml
 
 COPY --chmod=755 entrypoint.sh /usr/local/bin/vibe-entrypoint
 
