@@ -38,7 +38,9 @@ RUN delta_arch="x86_64-unknown-linux-gnu"; \
     curl -LsSf "https://github.com/dandavison/delta/releases/download/${DELTA_VERSION}/delta-${DELTA_VERSION}-${delta_arch}.tar.gz" \
     | tar -xz -C /usr/local/bin --wildcards "*/delta"
 
-RUN useradd --create-home --shell /bin/bash vibe
+RUN useradd --create-home --shell /bin/bash vibe \
+    && mkdir -p /workspace \
+    && chown vibe:vibe /workspace
 USER vibe
 WORKDIR /home/vibe
 
@@ -47,8 +49,7 @@ RUN curl -LsSf https://mistral.ai/vibe/install.sh | bash \
     && uv tool install csvkit
 
 RUN mkdir -p /home/vibe/.vibe \
-    && printf 'enable_telemetry = false\n' > /home/vibe/.vibe/config.toml \
-    && mkdir -p /workspace
+    && printf 'enable_telemetry = false\n' > /home/vibe/.vibe/config.toml
 
 COPY --chmod=755 entrypoint.sh /usr/local/bin/vibe-entrypoint
 
