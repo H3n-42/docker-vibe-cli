@@ -36,5 +36,4 @@ Notes:
 - The API key is passed at runtime via `.env` and is never baked into the image.
 - `~/.vibe` (credentials, config, sessions) persists in the `vibe-data` volume; `./workspace` is bind-mounted into the container as `/workspace`.
 - To upgrade Vibe, change `VIBE_VERSION` in the `Dockerfile` and rebuild.
-- For git commits made inside the container, set an identity via environment, e.g. add to `.env`:
-  `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`.
+- Git identity and settings are loaded from the host: `~/.gitconfig` is bind-mounted read-only into the container. If the host file does not exist, create it first (`git config --global user.name ...` / `user.email ...`); otherwise Docker will create a directory in its place.

@@ -10,6 +10,7 @@ services:
     volumes:
       - ./workspace:/workspace
       - vibe-data:/home/vibe/.vibe
+      - ~/.gitconfig:/home/vibe/.gitconfig:ro
 
 volumes:
   vibe-data:
